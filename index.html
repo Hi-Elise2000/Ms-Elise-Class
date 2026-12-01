@@ -1,1 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5e8d2">
+  <title>Ms Elise’s Class</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ms Elise's Class home">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>Ms Elise’s Class</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="save-status" id="saveStatus" aria-live="polite">Ready</span>
+        <button class="icon-button" id="settingsButton" type="button" aria-label="Open settings" title="Settings">⚙</button>
+      </div>
+    </header>
 
+    <main class="classroom">
+      <aside class="side-panel left-panel">
+        <section class="panel timer-panel" aria-labelledby="timerHeading">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">⏱</span>
+            <h2 id="timerHeading">Class timer</h2>
+          </div>
+          <div class="timer-display" id="timerDisplay" role="timer" aria-live="off">25:00</div>
+          <div class="timer-presets" aria-label="Timer presets">
+            <button class="preset-button" data-minutes="5" type="button">5 min</button>
+            <button class="preset-button active" data-minutes="25" type="button">25 min</button>
+            <button class="preset-button" data-minutes="45" type="button">45 min</button>
+          </div>
+          <div class="timer-controls">
+            <button class="primary-button" id="startPauseButton" type="button">Start</button>
+            <button class="secondary-button" id="resetTimerButton" type="button">Reset</button>
+          </div>
+          <label class="sr-only" for="customMinutes">Custom timer minutes</label>
+          <div class="custom-time">
+            <input id="customMinutes" type="number" min="1" max="180" value="25" inputmode="numeric">
+            <button class="secondary-button" id="setCustomTimerButton" type="button">Set</button>
+          </div>
+        </section>
+
+        <section class="panel class-panel" aria-labelledby="classHeading">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">📚</span>
+            <h2 id="classHeading">Choose a class</h2>
+          </div>
+          <label class="sr-only" for="classSelect">Choose a class</label>
+          <select id="classSelect">
+            <option value="English">English</option>
+            <option value="Maths">Maths</option>
+            <option value="Science">Science</option>
+            <option value="Art">Art</option>
+            <option value="Reading">Reading</option>
+            <option value="自由時間">Free time</option>
+          </select>
+          <p class="small-note" id="classMessage">Welcome to English class!</p>
+        </section>
+
+        <section class="panel instructions-panel" aria-labelledby="instructionsHeading">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">✎</span>
+            <h2 id="instructionsHeading">Class instructions</h2>
+          </div>
+          <div class="editor-toolbar" role="toolbar" aria-label="Instruction formatting">
+            <label class="sr-only" for="fontSizeSelect">Text size</label>
+            <select id="fontSizeSelect" aria-label="Text size">
+              <option value="24">24 px</option>
+              <option value="36">36 px</option>
+              <option value="48">48 px</option>
+            </select>
+            <button class="tool-button" id="boldButton" type="button" aria-label="Bold" title="Bold"><strong>B</strong></button>
+            <label class="color-tool" title="Text colour">
+              <span aria-hidden="true">A</span>
+              <input id="textColorPicker" type="color" value="#49372d" aria-label="Choose text colour">
+            </label>
+          </div>
+          <div id="instructionsEditor" class="instructions-editor" contenteditable="true" role="textbox"
+               aria-label="Editable class instructions" aria-multiline="true" spellcheck="true">
+            <p>Welcome to class!</p>
+            <p>1. Get ready to learn.</p>
+            <p>2. Be kind and try your best.</p>
+          </div>
+          <p class="small-note">Your instructions save automatically on this device.</p>
+        </section>
+      </aside>
+
+      <section class="stage" aria-label="Classroom scene">
+        <div class="window window-one" aria-hidden="true"><span></span><span></span><i></i></div>
+        <div class="window window-two" aria-hidden="true"><span></span><span></span><i></i></div>
+        <div class="plant plant-left" aria-hidden="true"><span></span><span></span><span></span><b></b></div>
+        <div class="plant plant-right" aria-hidden="true"><span></span><span></span><span></span><b></b></div>
+
+        <div class="stage-heading">
+          <span class="tiny-sparkle" aria-hidden="true">✦</span>
+          <p id="stageClassName">Welcome to English</p>
+          <span class="tiny-sparkle" aria-hidden="true">✦</span>
+        </div>
+        <div class="living-area" id="livingArea" aria-label="People and creatures in the classroom">
+          <div class="welcome-creature" aria-hidden="true">
+            <span class="creature-face">🐰</span>
+            <span class="creature-caption">Hello, class!</span>
+          </div>
+        </div>
+        <div class="floor-line" aria-hidden="true"></div>
+      </section>
+
+      <aside class="side-panel right-panel">
+        <section class="panel collection-panel" aria-labelledby="collectionHeading">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">♡</span>
+            <h2 id="collectionHeading">Living friends</h2>
+          </div>
+          <div class="collection-tabs" role="tablist" aria-label="Creature collections">
+            <button class="tab-button active" type="button" role="tab" aria-selected="true" data-category="pets">Pets</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-category="mythical">Mythical</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-category="brainrots">Brainrots</button>
+          </div>
+          <div class="creature-grid" id="creatureGrid" aria-live="polite"></div>
+          <p class="small-note">Choose a friend to bring them into the middle of the room.</p>
+          <button class="secondary-button clear-friends" id="clearFriendsButton" type="button">Clear the room</button>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer-note">A cosy little place to learn, create and be kind <span aria-hidden="true">☀</span></footer>
+  </div>
+
+  <dialog class="settings-dialog" id="settingsDialog">
+    <form method="dialog">
+      <div class="panel-heading">
+        <span class="panel-icon" aria-hidden="true">⚙</span>
+        <h2>Settings</h2>
+      </div>
+      <label class="setting-row" for="soundToggle">
+        <span>Timer sound</span>
+        <input id="soundToggle" type="checkbox" checked>
+      </label>
+      <label class="setting-row" for="plantToggle">
+        <span>Show plants at the edges</span>
+        <input id="plantToggle" type="checkbox" checked>
+      </label>
+      <p class="small-note">Your choices are saved on this device.</p>
+      <button class="primary-button dialog-close" type="submit">Done</button>
+    </form>
+  </dialog>
+</body>
+</html>
